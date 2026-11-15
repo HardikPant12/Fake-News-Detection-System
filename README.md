@@ -1,133 +1,303 @@
-# Fake News Detection on Social Media using NLP & Machine Learning
+# AI Resume Analyzer and Job Recommendation System
 
-An end-to-end, production-grade Natural Language Processing (NLP) and Machine Learning application designed to classify news articles and social media posts as **Fake** or **Real**. Featuring an interactive analytics dashboard, multi-model algorithmic benchmarking, and local model-agnostic feature perturbation calculations for real-time **Explainable AI (XAI)** predictions.
+> An AI-powered career support platform for resume analysis, ATS scoring, semantic job matching, skill gap detection, resume improvement, and interview preparation.
 
----
-
-## 🛡️ Project Overview
-
-Misinformation and clickbait on social media present a significant challenge to modern information ecosystems. This project delivers a self-contained, fact-checking workspace that replaces arbitrary text classifications with transparent, explainable machine learning predictions. 
-
-By analyzing semantic patterns and linguistic sensationalism markers (such as capitalization rates, punctuation clusters, and word distributions), this application equips users with a confidence-scored verdict and a local explanation ranking exactly which words drove the classification.
+![Python](https://img.shields.io/badge/Python-3.10+-blue)
+![Flask](https://img.shields.io/badge/Flask-Web%20Framework-black)
+![NLP](https://img.shields.io/badge/NLP-BERT-green)
+![Status](https://img.shields.io/badge/Project-Academic%20Project-orange)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 
 ---
 
-## 🏗️ Software Architecture
+## 📌 Overview
 
-The application adheres to clean architecture guidelines, separating data preprocessing, model benchmarking, real-time inference, and user interface rendering into dedicated, single-responsibility modules.
+The **AI Resume Analyzer and Job Recommendation System** is an intelligent web application designed to help candidates improve their employability.
 
-```
-FakeNewsDetection/
-│
-├── app.py                      # Main entrypoint, configures page routing
-├── requirements.txt            # Python library dependencies
-├── README.md                   # System documentation
-│
-├── data/
-│      fake_news_dataset.xlsx   # Spreadsheet containing 6,000 posts
-│
-├── models/
-│      fake_news_model.pkl      # Serialized champion classifier (joblib)
-│      vectorizer.pkl           # Serialized TF-IDF feature extractor (joblib)
-│
-├── utils/
-│      preprocessing.py         # Text cleaning and lemmatization pipeline
-│      training.py              # Multi-classifier training and comparison
-│      prediction.py            # Real-time inference and Explainable AI (XAI)
-│      visualization.py         # Dark-themed Plotly charts & WordClouds
-│      helpers.py               # Custom SaaS CSS and session state management
-│
-└── pages/
-       Home.py                  # System introduction, live KPIs
-       Dataset.py               # Uploader, dynamic column mapping, quality checks
-       Analytics.py             # Overlaid histograms, monthly trends, word clouds, n-grams
-       Train_Model.py           # Hyperparameter configs, training execution
-       Predict.py               # Real-time inference, reliability meters, XAI bar charts
-       Model_Performance.py     # Benchmarking reports, ROC/PR curves, confusion matrices
-       About.py                 # Theoretical background, architectural flows
-```
+The system analyzes an uploaded resume, extracts important information such as skills, education, projects, and experience, calculates the **ATS score**, recommends suitable **job roles**, identifies **missing skills**, and provides **resume improvement suggestions**. It also supports **interview preparation** and **company-specific coding practice**, making it a complete career guidance platform rather than just a resume screening tool.
+
+---
+
+## ❗ Problem Statement
+
+Most existing resume analyzer projects stop at:
+
+- resume parsing
+- keyword matching
+- basic job recommendations
+
+They do not help the candidate improve further.
+
+Candidates often do not know:
+
+- why their resume is weak
+- which skills they are missing
+- what jobs best match their profile
+- how to improve their resume for ATS
+- how to prepare for interviews and coding rounds
+
+This project solves that problem by combining **resume analysis**, **AI-based recommendation**, **skill gap analysis**, and **interview preparation** into one platform.
+
+---
+
+## 🎯 Objectives
+
+- To build a system that parses resumes in PDF or DOC format
+- To extract useful information such as skills, education, projects, and work experience
+- To calculate ATS score based on resume quality and keyword relevance
+- To recommend suitable job roles using semantic similarity
+- To identify missing skills for target roles
+- To provide AI-based resume improvement suggestions
+- To support interview preparation and company-specific coding practice
+- To build an interactive dashboard for result visualization
 
 ---
 
 ## 🚀 Key Features
 
-1. **Robust Text Preprocessing Pipeline**: A reusable single-function pipeline utilizing NLTK that strips HTML tags, filters URLs, emojis, and numbers, removes English stopwords, and performs WordNet Lemmatization to extract standardized base tokens.
-2. **Dynamic Column Mapping**: An upload dashboard that parses any custom CSV or Excel file, allowing users to select and map matching column headers dynamically if they differ from default names.
-3. **Exploratory Data Analysis (EDA)**: Interactive, dark-themed Plotly dashboards summarizing class divisions, publication trends over time, metadata correlations, stacked author/source frequencies, side-by-side word clouds, and adjustable sequence N-grams (Unigrams, Bigrams, Trigrams).
-4. **Algorithmic Benchmarking (Model Trainer)**: Fits and tracks 5 distinct classifiers (Logistic Regression, Multinomial Naive Bayes, Linear SVM, Random Forest, and Gradient Boosting). It reports benchmarking metrics (Accuracy, Precision, Recall, F1) alongside training and inference timings, automatically selecting the best-performing model (by F1-score) as the active champion.
-5. **Model-Agnostic Explainable AI (XAI)**: Utilizes a custom **Leave-One-Out (LOO) Local Perturbation Analysis** on real-time text input. By calculating the shift in prediction probability when individual tokens are omitted, the app ranks and plots exactly which words pushed the model toward its verdict.
-6. **Multi-Factor Reliability Score**: An estimated credibility percentage (0–100%) computed by combining the classifier's statistical confidence with penalties for clickbait capitals, sensational punctuation (`!`, `?`), and short, unverifiable content.
-7. **Premium SaaS User Interface**: Styled using a custom glassmorphism theme, unified CSS card components, gradient headers, loading indicators, and dark-themed visualization layouts.
+- 📄 Resume Upload and Parsing
+- 🧠 Skill Extraction using NLP
+- 🎯 Semantic Job Matching using BERT
+- 📊 ATS Resume Score
+- 🧩 Missing Skill Detection
+- ✨ AI Resume Improvement Suggestions
+- 🛤 Career Path Recommendation
+- 💬 Intelligent CV Feedback
+- 🎤 Interview Question Generation
+- 💻 Company-Specific Coding Practice
 
 ---
 
-## 🧪 Technology Stack
+## 🏗️ System Architecture
 
-* **Programming Language**: Python 3.9+
-* **Data Processing**: Pandas, NumPy, OpenPyXL
-* **Natural Language Processing**: NLTK (WordNet, Stopwords)
-* **Machine Learning**: Scikit-Learn (TF-IDF Vectorizer, Logistic Regression, Naive Bayes, LinearSVC, RandomForest, GradientBoosting)
-* **Visualizations**: Plotly (Express & Graph Objects), WordCloud, Matplotlib
-* **Serialization**: Joblib
-* **User Interface**: Streamlit (v1.31.0+ navigation structure)
+```text
+User
+ │
+ │ Upload Resume (PDF/DOC)
+ ▼
+Resume Parser
+ │
+ │ Extract text from resume
+ ▼
+Text Preprocessing
+ │
+ │ Cleaning and normalization
+ ▼
+Information Extraction
+ │
+ ├ Skills
+ ├ Education
+ ├ Experience
+ └ Projects
+ ▼
+AI Matching Engine
+ │
+ ├ Semantic matching using BERT
+ ├ Keyword analysis
+ └ ATS scoring
+ ▼
+Recommendation Engine
+ │
+ ├ Job role recommendation
+ ├ Match score
+ ├ Skill gap analysis
+ └ Career path suggestion
+ ▼
+Improvement & Preparation Module
+ │
+ ├ Resume improvement suggestions
+ ├ Interview preparation
+ ├ Coding practice
+ └ Learning roadmap
+ ▼
+Dashboard Output
+
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Tech Stack
 
-1. **Clone the Repository**:
-   ```bash
-   git clone <repository_url>
-   cd FakeNewsDetection
-   ```
+### Backend
+- Python
+- Flask
 
-2. **Create and Activate a Virtual Environment** (Recommended):
-   ```bash
-   python -m venv venv
-   # On Windows
-   .\venv\Scripts\activate
-   # On macOS/Linux
-   source venv/bin/activate
-   ```
+### NLP / AI
+- BERT
+- spaCy / NLTK
+- scikit-learn
 
-3. **Install Dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
+### Frontend
+- HTML
+- CSS
+- JavaScript
 
-4. **Run the Streamlit Dashboard**:
-   ```bash
-   streamlit run app.py
-   ```
+### Database
+- SQLite / MongoDB
+
+### File Processing
+- PyPDF2 / pdfplumber
+- python-docx
+
 
 ---
 
-## 🔍 Pipeline Details & Algorithms
+## 📂 Project Structure
 
-### 1. Preprocessing & Feature Extraction
-Before model training, text is converted into clean lemmas and vectorized using **TF-IDF**:
-$$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)$$
-* **Term Frequency (TF)**: Dense count of term $t$ in document $d$.
-* **Inverse Document Frequency (IDF)**: Logarithmic scaling of term rarity across all documents $D$. It down-weights general language terms and highlights highly discriminative topic keywords.
+```text
+career-ai/
+│
+├── data/
+│   ├── resumes.csv
+│   ├── jobs.csv
+│   ├── coding_questions.csv
+│   └── company_questions.csv
+│
+├── models/
+│   ├── bert_matcher.py
+│   ├── skill_extractor.py
+│   ├── ats_scorer.py
+│   └── resume_feedback.py
+│
+├── parser/
+│   ├── pdf_reader.py
+│   ├── docx_reader.py
+│   ├── text_cleaning.py
+│   └── section_extractor.py
+│
+├── recommendation/
+│   ├── job_recommender.py
+│   ├── skill_gap_analysis.py
+│   ├── learning_roadmap.py
+│   └── career_guidance.py
+│
+├── preparation/
+│   ├── interview_questions.py
+│   ├── company_questions.py
+│   └── coding_practice.py
+│
+├── web_app/
+│   ├── app.py
+│   ├── templates/
+│   │   ├── index.html
+│   │   ├── dashboard.html
+│   │   └── practice.html
+│   └── static/
+│       ├── style.css
+│       └── script.js
+│
+├── requirements.txt
+└── README.md
 
-### 2. Leave-One-Out (LOO) Perturbation
-The local Explainable AI engine determines word-level influence by evaluating:
-$$\Delta P(w) = P(C \mid D) - P(C \mid D \setminus \{w\})$$
-Where:
-* $P(C \mid D)$ is the baseline probability of predicted class $C$ given the document $D$.
-* $P(C \mid D \setminus \{w\})$ is the probability of class $C$ when word $w$ is excluded.
-* A high $\Delta P(w)$ indicates that including word $w$ strongly supports the model's verdict. A negative value suggests the word opposes the verdict.
+
+
+---
+
+## 🔄 Workflow
+
+1. User uploads a resume  
+2. System extracts text from the file  
+3. Resume text is cleaned and processed  
+4. Skills and important information are extracted  
+5. Resume is matched with job descriptions using semantic similarity  
+6. ATS score is calculated  
+7. Suitable job roles are recommended  
+8. Missing skills are identified  
+9. Resume improvement suggestions are generated  
+10. Interview and coding practice recommendations are displayed
+
+
+
+
+---
+
+## 📊 Output Dashboard
+
+The dashboard will display:
+
+- Extracted Skills
+- Recommended Job Roles
+- Match Scores
+- ATS Score
+- Missing Skills
+- Resume Improvement Suggestions
+- Career Path Suggestions
+- Interview Questions
+- Company-Specific Coding Practice
+
+
+
+---
+
+## 🌟 Innovation / Unique Selling Points
+
+Unlike traditional resume analyzer projects, this system does not stop at job matching.
+
+### Existing systems usually provide:
+- Resume parsing
+- Keyword matching
+- Basic recommendations
+
+### This project additionally provides:
+- Semantic job matching using BERT
+- ATS score analysis
+- Skill gap detection
+- Resume improvement suggestions
+- Career path guidance
+- Interview preparation
+- Company-specific coding practice
+- End-to-end candidate improvement support
+
+
+
+
 
 ---
 
 ## 📈 Future Scope
 
-* **Transformer models (Deep Learning)**: Integrating BERT, RoBERTa, or fine-tuned LLMs via HuggingFace for advanced context-aware representations.
-* **Multi-lingual support**: Expanding preprocessing rules to clean Spanish, French, and other global languages.
-* **Real-time API integration**: Wrapping the prediction and XAI modules in a FastAPI server to provide prediction endpoints for browser extensions or chatbot integrations.
+- LinkedIn profile analysis
+- Real-time job scraping
+- Personalized learning roadmap
+- Recruiter dashboard
+- Mock interview chatbot
+- Resume version comparison
+- Multilingual resume analysis
+- Salary prediction
+
+
 
 ---
 
-## 📄 License
+## 🛠️ Installation
 
-Distributed under the MIT License. See `LICENSE` for more details.
+```bash
+git clone https://github.com/Rohit11danu/career-ai.git
+cd career-ai
+pip install -r requirements.txt
+python app.py
+
+
+---
+
+## ▶️ Usage
+
+- Launch the web application
+- Upload your resume
+- View ATS score and job recommendations
+- Check missing skills and improvement suggestions
+- Explore interview and coding practice recommendations
+
+
+
+---
+
+## 📚 Conclusion
+
+The **AI Resume Analyzer and Job Recommendation System** is more than a resume screening tool. It is a complete **career guidance and preparation platform** that helps candidates understand their profile, improve their resume, discover suitable job roles, identify skill gaps, and prepare for interviews and coding rounds.
+
+
+---
+
+## 👨‍💻 Author
+
+**Rohit danu**
